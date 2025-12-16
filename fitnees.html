@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse — Application Fitness Premium | Entraînements Personnalisés & Suivi Intelligent</title>
+<meta name="description" content="Pulse : l'application fitness qui transforme votre entraînement. Programmes personnalisés, suivi en temps réel, coaching expert. Téléchargez gratuitement et commencez votre transformation physique dès aujourd'hui.">
+<meta name="keywords" content="application fitness, entraînement personnalisé, suivi sportif, coaching fitness, programme musculation, cardio, perte de poids, santé">
+<meta name="author" content="Pulse Inc.">
+<meta name="theme-color" content="#0ea5a4">
+<link rel="canonical" href="https://pulse-app.com/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pulse-app.com/">
+<meta property="og:title" content="Pulse — Application Fitness Premium">
+<meta property="og:description" content="Transformez votre entraînement avec Pulse. Programmes personnalisés, suivi intelligent et coaching expert.">
+<meta property="og:image" content="https://pulse-app.com/og-image.jpg">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://pulse-app.com/">
+<meta property="twitter:title" content="Pulse — Application Fitness Premium">
+<meta property="twitter:description" content="Transformez votre entraînement avec Pulse. Programmes personnalisés, suivi intelligent et coaching expert.">
+<meta property="twitter:image" content="https://pulse-app.com/og-image.jpg">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- SEO structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Pulse",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "iOS, Android, Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "12500"
+  },
+  "description": "Application fitness avec programmes personnalisés et suivi de performance en temps réel."
+}
+</script>
+
+<style>
+:root{
+  --bg:#0a0e1a; --card:#0f1624; --muted:#8b95a8; --accent:#0ea5a4; --accent2:#06b6d4;
+  --radius:20px; --radius-sm:12px; --maxw:1200px; --gap:32px; 
+  --ff: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ff-heading: 'Poppins', sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --shadow: 0 20px 60px rgba(0,0,0,.4);
+  --shadow-lg: 0 30px 80px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff); background:var(--bg); color:#e6eef6;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; 
+  line-height:1.6; overflow-x:hidden;
+}
+
+/* Navigation */
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(10,14,26,.85); backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  padding:20px 0; transition:all .3s var(--ease);
+}
+.navbar.scrolled{background:rgba(10,14,26,.95); box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.nav-content{
+  display:flex; align-items:center; justify-content:space-between; gap:32px;
+}
+.brand{
+  display:flex; align-items:center; gap:16px; text-decoration:none; color:inherit;
+}
+.logo{
+  width:50px; height:50px; border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid; place-items:center; flex-shrink:0;
+  box-shadow:0 8px 24px rgba(14,165,164,.3);
+}
+.logo svg{width:28px; height:28px; filter:drop-shadow(0 2px 8px rgba(0,0,0,.3))}
+.brand-text h1{font-family:var(--ff-heading); font-size:24px; font-weight:800; line-height:1}
+.brand-text p{font-size:12px; color:var(--muted); margin-top:2px}
+.nav-links{
+  display:flex; gap:8px; align-items:center; list-style:none;
+}
+.nav-links a{
+  color:var(--muted); text-decoration:none; padding:10px 18px;
+  border-radius:10px; font-size:15px; font-weight:500;
+  transition:all .3s var(--ease);
+}
+.nav-links a:hover{color:#fff; background:rgba(255,255,255,.05)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a0e1a; padding:12px 24px; border-radius:12px;
+  font-weight:700; text-decoration:none; font-size:15px;
+  box-shadow:0 8px 24px rgba(14,165,164,.3);
+  transition:all .3s var(--ease);
+}
+.nav-cta:hover{transform:translateY(-2px); box-shadow:0 12px 32px rgba(14,165,164,.4)}
+
+/* Hero Section */
+.hero{
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:120px 0 80px; position:relative; overflow:hidden;
+}
+.hero::before{
+  content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+  background:radial-gradient(circle at 30% 50%, rgba(14,165,164,.15) 0%, transparent 50%),
+            radial-gradient(circle at 70% 80%, rgba(6,182,212,.1) 0%, transparent 50%);
+  pointer-events:none;
+}
+.hero-content{
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  position:relative; z-index:1;
+}
+.hero-text h2{
+  font-family:var(--ff-heading); font-size:clamp(42px,6vw,72px);
+  font-weight:800; line-height:1.1; margin-bottom:24px;
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.7) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-text p{
+  font-size:20px; color:var(--muted); line-height:1.7; margin-bottom:40px;
+  max-width:540px;
+}
+.hero-buttons{
+  display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a0e1a; padding:16px 32px; border-radius:14px;
+  font-weight:700; font-size:16px; text-decoration:none;
+  box-shadow:0 12px 32px rgba(14,165,164,.3);
+  transition:all .3s var(--ease); display:inline-flex; align-items:center; gap:10px;
+}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:0 16px 40px rgba(14,165,164,.4)}
+.btn-secondary{
+  background:rgba(255,255,255,.05); color:#fff; padding:16px 32px;
+  border-radius:14px; font-weight:600; font-size:16px; text-decoration:none;
+  border:1px solid rgba(255,255,255,.1);
+  transition:all .3s var(--ease);
+}
+.btn-secondary:hover{background:rgba(255,255,255,.1); transform:translateY(-2px)}
+.hero-stats{
+  display:flex; gap:40px; flex-wrap:wrap;
+}
+.stat-item{display:flex; flex-direction:column; gap:8px}
+.stat-number{
+  font-family:var(--ff-heading); font-size:36px; font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-label{color:var(--muted); font-size:14px}
+
+/* Hero Image */
+.hero-image{
+  position:relative; display:flex; justify-content:center; align-items:center;
+}
+.phone-mockup{
+  width:100%; max-width:320px; position:relative;
+  filter:drop-shadow(0 30px 80px rgba(0,0,0,.5));
+}
+.phone-frame{
+  width:100%; aspect-ratio:9/19; border-radius:32px;
+  background:linear-gradient(180deg,#0f1624,#0a0e1a);
+  padding:12px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.1);
+  position:relative; overflow:hidden;
+}
+.phone-screen{
+  width:100%; height:100%; border-radius:24px; overflow:hidden;
+  background:linear-gradient(180deg,#1a1f35 0%,#0f1624 100%);
+  position:relative;
+}
+.phone-screen img{
+  width:100%; height:100%; object-fit:cover;
+}
+.screen-overlay{
+  position:absolute; inset:0; background:linear-gradient(to bottom,transparent 0%,rgba(10,14,26,.3) 100%);
+}
+
+/* Features Section */
+.features{
+  padding:100px 0; background:linear-gradient(180deg,var(--bg) 0%,#0d1220 100%);
+}
+.section-header{
+  text-align:center; margin-bottom:64px;
+}
+.section-header h3{
+  font-family:var(--ff-heading); font-size:clamp(32px,4vw,48px);
+  font-weight:800; margin-bottom:16px;
+}
+.section-header p{
+  font-size:18px; color:var(--muted); max-width:600px; margin:0 auto;
+}
+.features-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:32px; margin-top:64px;
+}
+.feature-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.05); border-radius:var(--radius);
+  padding:40px; transition:all .4s var(--ease);
+}
+.feature-card:hover{
+  transform:translateY(-8px); border-color:rgba(14,165,164,.3);
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.feature-icon{
+  width:64px; height:64px; border-radius:16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid; place-items:center; margin-bottom:24px;
+  box-shadow:0 8px 24px rgba(14,165,164,.2);
+}
+.feature-icon svg{width:32px; height:32px}
+.feature-card h4{
+  font-family:var(--ff-heading); font-size:24px; font-weight:700;
+  margin-bottom:12px;
+}
+.feature-card p{
+  color:var(--muted); line-height:1.7; font-size:16px;
+}
+
+/* Pricing Section */
+.pricing{
+  padding:100px 0; background:var(--bg);
+}
+.pricing-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:32px; margin-top:64px; max-width:1000px; margin-left:auto; margin-right:auto;
+}
+.pricing-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08); border-radius:var(--radius);
+  padding:40px; position:relative; transition:all .4s var(--ease);
+}
+.pricing-card:hover{transform:translateY(-8px); box-shadow:var(--shadow)}
+.pricing-card.featured{
+  border:2px solid var(--accent); background:linear-gradient(180deg,rgba(14,165,164,.1),rgba(14,165,164,.05));
+  transform:scale(1.05);
+}
+.pricing-badge{
+  position:absolute; top:-12px; right:24px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a0e1a; padding:6px 16px; border-radius:20px;
+  font-size:12px; font-weight:700;
+}
+.pricing-header{margin-bottom:32px}
+.pricing-name{font-family:var(--ff-heading); font-size:24px; font-weight:700; margin-bottom:8px}
+.pricing-desc{color:var(--muted); font-size:14px; margin-bottom:20px}
+.pricing-price{
+  font-family:var(--ff-heading); font-size:48px; font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.pricing-price span{font-size:18px; color:var(--muted)}
+.pricing-features{
+  list-style:none; margin:32px 0; display:flex; flex-direction:column; gap:16px;
+}
+.pricing-features li{
+  display:flex; align-items:center; gap:12px; color:var(--muted);
+}
+.pricing-features li::before{
+  content:'✓'; width:24px; height:24px; border-radius:50%;
+  background:rgba(14,165,164,.2); color:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; flex-shrink:0;
+}
+.pricing-cta{
+  width:100%; padding:16px; border-radius:12px; border:none;
+  font-weight:700; font-size:16px; cursor:pointer;
+  transition:all .3s var(--ease); text-decoration:none; display:block; text-align:center;
+}
+.pricing-card.featured .pricing-cta{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#0a0e1a; box-shadow:0 8px 24px rgba(14,165,164,.3);
+}
+.pricing-card:not(.featured) .pricing-cta{
+  background:rgba(255,255,255,.05); color:#fff; border:1px solid rgba(255,255,255,.1);
+}
+.pricing-cta:hover{transform:translateY(-2px); box-shadow:0 12px 32px rgba(14,165,164,.3)}
+
+/* CTA Section */
+.cta-section{
+  padding:120px 0; background:linear-gradient(135deg,var(--accent),var(--accent2));
+  text-align:center; position:relative; overflow:hidden;
+}
+.cta-section::before{
+  content:''; position:absolute; inset:0;
+  background:url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity:.3;
+}
+.cta-content{
+  position:relative; z-index:1; max-width:700px; margin:0 auto;
+}
+.cta-content h3{
+  font-family:var(--ff-heading); font-size:clamp(36px,5vw,56px);
+  font-weight:800; margin-bottom:24px; color:#0a0e1a;
+}
+.cta-content p{
+  font-size:20px; color:rgba(10,14,26,.8); margin-bottom:40px;
+  line-height:1.7;
+}
+
+/* Footer */
+.footer{
+  padding:60px 0 40px; background:#0a0e1a; border-top:1px solid rgba(255,255,255,.05);
+}
+.footer-content{
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px;
+  margin-bottom:48px;
+}
+.footer-brand h4{
+  font-family:var(--ff-heading); font-size:24px; font-weight:800; margin-bottom:16px;
+}
+.footer-brand p{
+  color:var(--muted); font-size:14px; line-height:1.7; margin-bottom:24px;
+}
+.footer-links h5{
+  font-weight:700; margin-bottom:20px; font-size:16px;
+}
+.footer-links ul{
+  list-style:none; display:flex; flex-direction:column; gap:12px;
+}
+.footer-links a{
+  color:var(--muted); text-decoration:none; font-size:14px;
+  transition:color .3s var(--ease);
+}
+.footer-links a:hover{color:#fff}
+.footer-bottom{
+  padding-top:32px; border-top:1px solid rgba(255,255,255,.05);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:16px;
+}
+.footer-bottom p{color:var(--muted); font-size:14px}
+
+/* Responsive */
+@media(max-width:968px){
+  .hero-content{grid-template-columns:1fr; gap:48px}
+  .hero-image{order:-1}
+  .footer-content{grid-template-columns:1fr; gap:32px}
+  .nav-links{display:none}
+}
+@media(max-width:640px){
+  .hero{padding:100px 0 60px}
+  .hero-text h2{font-size:36px}
+  .hero-buttons{flex-direction:column}
+  .btn-primary,.btn-secondary{width:100%; justify-content:center}
+  .features-grid,.pricing-grid{grid-template-columns:1fr}
+  .pricing-card.featured{transform:none}
+}
+
+/* Animations */
+@keyframes fadeInUp{
+  from{opacity:0; transform:translateY(30px)}
+  to{opacity:1; transform:translateY(0)}
+}
+.fade-in{animation:fadeInUp .6s var(--ease) both}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar" role="navigation" aria-label="Navigation principale">
+  <div class="container">
+    <div class="nav-content">
+      <a href="#home" class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 12h3l2-6 3 12 2-8 2 4h6" stroke="#0a0e1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Pulse</h1>
+          <p>Fitness Premium</p>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Fonctionnalités</a></li>
+        <li><a href="#pricing">Tarifs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#download" class="nav-cta">Télécharger</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text fade-in">
+        <h2 id="hero-title">Transformez votre corps, transformez votre vie</h2>
+        <p>Pulse est l'application fitness qui s'adapte à vous. Programmes personnalisés, suivi intelligent et coaching expert pour atteindre vos objectifs plus rapidement.</p>
+        <div class="hero-buttons">
+          <a href="#download" class="btn-primary">Commencer gratuitement</a>
+          <a href="#features" class="btn-secondary">Découvrir les fonctionnalités</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">500K+</div>
+            <div class="stat-label">Utilisateurs actifs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4.8/5</div>
+            <div class="stat-label">Note moyenne</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">10M+</div>
+            <div class="stat-label">Séances complétées</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image fade-in">
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=800&fit=crop" alt="Aperçu de l'application Pulse montrant le suivi d'entraînement" loading="lazy">
+              <div class="screen-overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h3 id="features-title">Tout ce dont vous avez besoin pour réussir</h3>
+      <p>Des outils puissants et intuitifs pour transformer votre entraînement et atteindre vos objectifs fitness</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="#0a0e1a" stroke-width="2"/>
+            <path d="M12 6v6l4 2" stroke="#0a0e1a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h4>Suivi en temps réel</h4>
+        <p>Surveillez votre fréquence cardiaque, calories brûlées et progression en direct pendant chaque séance d'entraînement.</p>
+      </article>
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="#0a0e1a" stroke-width="2"/>
+            <path d="M9 9h6M9 15h6" stroke="#0a0e1a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h4>Programmes personnalisés</h4>
+        <p>Des entraînements adaptés à votre niveau, vos objectifs et vos préférences, créés par des experts en fitness.</p>
+      </article>
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#0a0e1a" stroke-width="2"/>
+            <circle cx="9" cy="7" r="4" stroke="#0a0e1a" stroke-width="2"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#0a0e1a" stroke-width="2"/>
+          </svg>
+        </div>
+        <h4>Coaching expert</h4>
+        <p>Accédez à des conseils personnalisés et des séances en direct avec des coachs certifiés pour maximiser vos résultats.</p>
+      </article>
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#0a0e1a" stroke-width="2"/>
+            <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#0a0e1a" stroke-width="2"/>
+          </svg>
+        </div>
+        <h4>Analyses détaillées</h4>
+        <p>Visualisez vos progrès avec des graphiques détaillés, des statistiques complètes et des insights sur vos performances.</p>
+      </article>
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#0a0e1a" stroke-width="2"/>
+          </svg>
+        </div>
+        <h4>Communauté active</h4>
+        <p>Rejoignez une communauté de milliers de personnes motivées, partagez vos succès et restez motivé ensemble.</p>
+      </article>
+      <article class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#0a0e1a" stroke-width="2"/>
+            <circle cx="12" cy="10" r="3" stroke="#0a0e1a" stroke-width="2"/>
+          </svg>
+        </div>
+        <h4>Entraînements partout</h4>
+        <p>Accédez à vos programmes depuis n'importe où, même hors ligne. Plus besoin de salle de sport pour rester en forme.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h3 id="pricing-title">Choisissez votre plan</h3>
+      <p>Des options flexibles pour tous les budgets et tous les objectifs</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-in">
+        <div class="pricing-header">
+          <div class="pricing-name">Gratuit</div>
+          <div class="pricing-desc">Parfait pour commencer</div>
+          <div class="pricing-price">0€<span>/mois</span></div>
+        </div>
+        <ul class="pricing-features">
+          <li>Suivi d'activité de base</li>
+          <li>3 programmes d'entraînement</li>
+          <li>Statistiques essentielles</li>
+          <li>Support communautaire</li>
+        </ul>
+        <a href="#download" class="pricing-cta">Commencer gratuitement</a>
+      </div>
+      <div class="pricing-card featured fade-in">
+        <div class="pricing-badge">Populaire</div>
+        <div class="pricing-header">
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-desc">Pour les plus motivés</div>
+          <div class="pricing-price">9.99€<span>/mois</span></div>
+        </div>
+        <ul class="pricing-features">
+          <li>Tout du plan Gratuit</li>
+          <li>Programmes illimités</li>
+          <li>Coaching personnalisé</li>
+          <li>Analyses avancées</li>
+          <li>Nutrition personnalisée</li>
+          <li>Support prioritaire</li>
+        </ul>
+        <a href="#download" class="pricing-cta">Essayer Pro</a>
+      </div>
+      <div class="pricing-card fade-in">
+        <div class="pricing-header">
+          <div class="pricing-name">Premium</div>
+          <div class="pricing-desc">L'expérience complète</div>
+          <div class="pricing-price">19.99€<span>/mois</span></div>
+        </div>
+        <ul class="pricing-features">
+          <li>Tout du plan Pro</li>
+          <li>Séances en direct avec coach</li>
+          <li>Plan nutrition sur mesure</li>
+          <li>Accès exclusif aux événements</li>
+          <li>Support 24/7</li>
+        </ul>
+        <a href="#download" class="pricing-cta">Choisir Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section" id="download" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-content fade-in">
+      <h3 id="cta-title">Prêt à transformer votre vie ?</h3>
+      <p>Téléchargez Pulse dès maintenant et commencez votre parcours vers une meilleure santé et une meilleure forme physique.</p>
+      <div class="hero-buttons" style="justify-content:center">
+        <a href="#" class="btn-primary" style="background:#0a0e1a; color:#fff">Télécharger sur iOS</a>
+        <a href="#" class="btn-primary" style="background:#0a0e1a; color:#fff">Télécharger sur Android</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="contact" role="contentinfo">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h4>Pulse</h4>
+        <p>L'application fitness qui transforme votre entraînement. Rejoignez des centaines de milliers de personnes qui ont déjà commencé leur transformation.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Produit</h5>
+        <ul>
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+          <li><a href="#download">Télécharger</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Entreprise</h5>
+        <ul>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#careers">Carrières</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#help">Aide</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Pulse Inc. Tous droits réservés.</p>
+      <p>Conçu avec ❤️ pour votre transformation</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.querySelector('.navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Year update
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Intersection Observer for animations
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('fade-in');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.feature-card, .pricing-card, .section-header, .cta-content').forEach(el => {
+  observer.observe(el);
+});
+
+// Respect reduced motion
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.querySelectorAll('.fade-in').forEach(el => {
+    el.style.animation = 'none';
+  });
+}
+</script>
+</body>
+</html>

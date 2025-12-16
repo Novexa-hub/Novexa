@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novexa~Louay</title>
+  <meta name="description" content="Sites élégants, performants et SEO‑ready. Vitrine, dynamique, e‑commerce, branding.">
+  <meta name="theme-color" content="#0f1115">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Agence web & branding — Élégance et performance">
+  <meta property="og:description" content="Vitrine, dynamique, e‑commerce, branding. Responsive + SEO.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exemple.com/">
+  <meta property="og:image" content="https://exemple.com/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       🎨 COULEURS PRINCIPALES - MODIFIER ICI
+       ============================================ */
+    :root{
+      --bg:#ffffff;           /* Couleur de fond principale */
+      --bg2:#ffffff;          /* Couleur de fond secondaire */
+      --text:#000000;         /* Couleur du texte principal */
+      --muted:#b5bdc1;        /* Couleur du texte secondaire/grisé */
+      --brand:#000000;        /* Couleur principale (violet) */
+      --brand2:#000000;       /* Couleur secondaire (cyan) */
+      --max:1100px; 
+      --r:16px; 
+      --shadow:0 10px 30px rgba(166, 166, 166, 0.628);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    /* ============================================
+       📝 COULEUR DU TEXTE GÉNÉRAL - MODIFIER ICI
+       ============================================ */
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg),var(--bg2));
+      color:var(--text); /* Changez var(--text) pour une couleur personnalisée, ex: #333333 */
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    }
+   .btn{display: flex;gap: 12px;flex-wrap: wrap;align-items: center;justify-content: center;}
+   .btn p{display: flex;gap: 12px;flex-wrap: wrap;align-items: center;justify-content: center;}
+    a{color:var(--brand); text-decoration:none}
+    img{max-width:100%; display:block}
+    .wrap{max-width:var(--max); margin:auto; padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:100; backdrop-filter:blur(20px) saturate(180%);
+      background:rgba(255, 255, 255, 0.95); border-bottom:1px solid rgba(0,0,0,.08);
+      transition:all .3s ease; box-shadow:0 2px 20px rgba(0,0,0,.05)
+    }
+    nav{
+      display:flex; align-items:center; justify-content:space-between; 
+      height:80px; position:relative
+    }
+    .logo{
+      font-family:"Playfair Display",serif; font-weight:700; font-size:22px; 
+      letter-spacing:.2px; background:linear-gradient(135deg,var(--brand),var(--brand2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; transition:transform .3s ease
+    }
+    .logo:hover{transform:scale(1.05)}
+    .navlinks{
+      display:flex; gap:28px; align-items:center;
+      transition:all .4s cubic-bezier(.4,0,.2,1)
+    }
+    /* ============================================
+       🔗 COULEUR DES LIENS DE NAVIGATION - MODIFIER ICI
+       ============================================ */
+    .navlinks a{
+      color:var(--text); /* Couleur des liens de navigation */
+      font-weight:500; font-size:15px;
+      position:relative; padding:8px 0; transition:color .3s ease
+    }
+    .navlinks a:not(.cta):hover{color:var(--brand)} /* Couleur au survol */
+    .navlinks a:not(.cta)::after{
+      content:''; position:absolute; bottom:0; left:0; width:0; height:2px;
+      background:linear-gradient(90deg,var(--brand),var(--brand2));
+      transition:width .4s cubic-bezier(.4,0,.2,1)
+    }
+    .navlinks a:not(.cta):hover::after{width:100%}
+    /* ============================================
+       🔘 COULEUR DES BOUTONS - MODIFIER ICI
+       ============================================ */
+    .cta{
+      padding:12px 24px; border-radius:999px; 
+      background:linear-gradient(135deg,var(--brand),var(--brand2)); /* Dégradé du bouton */
+      color:#ffffff !important; /* Texte blanc uniquement pour le bouton Commencer */
+      font-weight:600; 
+      box-shadow:0 4px 20px rgba(156,122,242,.3); /* Ombre du bouton */
+      transition:all .3s ease; position:relative; overflow:hidden
+    }
+    .navlinks .cta{
+      color:#ffffff !important; /* Force le texte en blanc pour le bouton dans la nav */
+    }
+    .cta::before{
+      content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+      transition:left .5s ease
+    }
+    .cta:hover{transform:translateY(-2px); box-shadow:0 6px 25px rgba(156,122,242,.4)}
+    .cta:hover::before{left:100%}
+    
+    @media(max-width:768px){
+      .navlinks{gap:20px}
+      .navlinks a{font-size:14px}
+      .cta{padding:10px 20px; font-size:14px}
+    }
+   
+    /* Hero */
+    .hero{
+      padding:90px 0 50px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:70vh;
+    }
+    .hero .wrap{
+      width:100%;
+      display:flex;
+      justify-content:center;
+    }
+    .hero .grid{
+      display:grid; 
+      gap:24px;
+      max-width:900px;
+      width:100%;
+    }
+    @media(min-width:960px){ 
+      .hero .grid{grid-template-columns:1fr} 
+    }
+    .hero .card{
+      text-align:center;
+    }
+    .hero .title{
+      text-align:center;
+    }
+    .card{
+      border:1px solid rgba(255,255,255,.08); border-radius:var(--r);
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+      box-shadow:var(--shadow); overflow:hidden
+    }
+    .pad{padding:30px}
+    .title{font-family:"Playfair Display",serif; font-size:clamp(30px,5.6vw,56px); line-height:1.05; margin:0 0 14px}
+    .sub{color:var(--muted); font-size:18px; margin-bottom:22px}
+
+    /* Sections */
+    section{padding:70px 0}
+    h2{font-family:"Playfair Display",serif; font-size:clamp(26px,4vw,38px); margin:0 0 16px}
+    h3{font-size:20px; margin:0 0 10px}
+    .cols-3{display:grid; gap:20px}
+    @media(min-width:880px){ .cols-3{grid-template-columns:repeat(3,1fr)} }
+    .pill{display:inline-block; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.08); color:var(--muted); font-size:14px}
+
+    /* Portfolio grid */
+    .grid-3{display:grid; gap:24px}
+    @media(min-width:900px){ .grid-3{grid-template-columns:repeat(2,1fr)} }
+    .portfolio-item{
+      display:flex; flex-direction:column; gap:16px;
+      text-decoration:none; color:inherit; transition:transform .3s ease
+    }
+    .portfolio-item:hover{transform:translateY(-4px)}
+    .portfolio-item img{
+      width:100%; aspect-ratio:16/10; border-radius:12px; 
+      box-shadow:0 4px 12px rgba(0,0,0,.3);
+      object-fit:cover; transition:box-shadow .3s ease
+    }
+    .portfolio-item:hover img{box-shadow:0 6px 20px rgba(0,0,0,.4)}
+    .portfolio-item h3{
+      font-family:"Playfair Display",serif; font-size:22px; 
+      margin:0 0 8px; color:var(--text)
+    }
+    .portfolio-item p{
+      color:var(--muted); font-size:15px; line-height:1.6; margin:0
+    }
+    .thumb{aspect-ratio:16/10; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.08)}
+
+    /* Carousel (testimonials) */
+    .carousel{position:relative; border-radius:var(--r); border:1px solid rgba(255,255,255,.08); overflow:hidden}
+    .viewport{overflow:hidden}
+    .slides{display:flex; transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .slide{flex:0 0 100%; padding:28px}
+    .dots{display:flex; gap:10px; justify-content:center; margin:14px 0 0}
+    .dot{width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.3); cursor:pointer}
+    .dot.active{background:linear-gradient(90deg,var(--brand),var(--brand2))}
+
+    /* Reveal on scroll */
+    @media (prefers-reduced-motion: no-preference){
+      .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+      .reveal.is-visible{opacity:1; transform:none}
+      .soft-in{animation:softIn .7s ease both}
+      @keyframes softIn{from{opacity:.0; transform:translateY(12px)} to{opacity:1; transform:none}}
+    }
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08); padding:28px 0; color:var(--muted); text-align:center}
+  </style>
+</head>
+<body>
+  <header aria-label="Navigation principale">
+    <div class="wrap">
+      <nav>
+        <div class="logo">Novexa~Louay</div>
+        <div class="navlinks" aria-label="Liens principaux">
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#process">Process</a>
+          <a href="#AGENDA" class="cta">Book a call </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap grid">
+        <div class="card pad reveal">
+          <h1 class="title">Nous créons des sites haut de gamme, parfaitement référencés, pour propulser la visibilité de votre marque.</h1>    
+          <br>
+          <div class="btn">
+          <p style="margin-top:18px"><a class="cta" href="#AGENDA">Book a call </a></p>
+        <p style="margin-top:18px"><a class="cta" href="#portfolio">See our projects </a></p>
+        </div>
+    </div>
+      </div>
+    </section>
+    <section id="AGENDA">
+   <!-- AGENDA -->
+    <!-- Cal inline embed code begins -->
+    <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-15min"></div>
+    <script type="text/javascript">
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", "15min", { origin: "https://app.cal.com" });
+
+        Cal.ns["15min"]("inline", {
+            elementOrSelector: "#my-cal-inline-15min",
+            config: { "layout": "month_view", "theme": "light" },
+            calLink: "louay-novexa/15min",
+        });
+
+        Cal.ns["15min"]("ui", { "theme": "light", "hideEventTypeDetails": false, "layout": "month_view" });
+    </script>
+    <!-- Cal inline embed code ends -->
+    </section>
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="wrap">
+        <h2>Services</h2>
+        <div class="cols-3">
+          <article class="card pad reveal">
+            <h3>Vitrine</h3>
+            <p>Un site vitrine est ce qui permet de representer votre activite avec élégance,Optimise votre visibilité et incite vos visiteurs a vous contacter facilement  .</p>
+          </article>
+          <article class="card pad reveal">
+            <h3>Dynamique</h3>
+            <p>Un site dynamique est une plateforme évolutive qui permet de mettre à jour facilement son contenu et d’interagir avec
+            ses visiteurs.Un site dynamique est une plateforme évolutive qui permet de mettre à jour facilement son contenu et d’interagir avec ses visiteurs.Il ne se limite pas à une présentation statique.</p>
+          </article>
+          <article class="card pad reveal">
+            <h3>E‑commerce</h3>
+            <p>Un site e‑commerce est une plateforme  qui permet de vendre directement en ligne, avec une expérience utilisateur
+            fluide et sécurisée. Il combine design haut de gamme, Fonctionnalités avancées et  optimiser pour transformer les
+            visiteurs en clients.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="wrap">
+        <h2>Portfolio</h2>
+        <div class="grid-3">
+          <a href="fitnees.html" class="portfolio-item reveal">
+            <img src="FITNESS.png" alt="Fitness" />
+            <div>
+              <h3>Projet Fitness</h3>
+              <p>Description de votre premier projet. Écrivez ici ce que vous voulez dire sur ce projet, ses fonctionnalités, les technologies utilisées, etc.</p>
+            </div>
+          </a>
+          <a href="https://exemple.com" class="portfolio-item reveal">
+            <img src="image.jpg" alt="Deuxième projet" />
+            <div>
+              <h3>Deuxième Projet</h3>
+              <p>Description de votre deuxième projet. Écrivez ici les détails, les défis relevés, les résultats obtenus, etc.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="wrap">
+        <h2>Process</h2>
+        <div class="cols-3">
+          <article class="card pad reveal"><h3>01 • Brief</h3><p>Objectifs, public, différenciation.</p></article>
+          <article class="card pad reveal"><h3>02 • Design</h3><p>Palette, typographies, maquettes.</p></article>
+          <article class="card pad reveal"><h3>03 • Déploiement</h3><p>Performance, SEO, mise en ligne (GitHub).</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <div class="card pad reveal">
+          <p>Parlez‑moi de votre projet — réponse rapide et devis clair.</p>
+          <p>
+            <a class="cta" href="https://wa.me/212772754051" aria-label="WhatsApp">WhatsApp</a>
+            &nbsp; &nbsp;
+            <a class="cta" href="mailto:Louay_Touta@outlook.fr" aria-label="Email">Email</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JS inline: reveal + carousel auto-play + dots + swipe -->
+  <script>
+    (function(){
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      
+      // Effet de scroll sur le header
+      const header = document.querySelector('header');
+      window.addEventListener('scroll',()=>{
+        const currentScroll = window.pageYOffset;
+        if(currentScroll > 50){
+          header.style.background = 'rgba(255,255,255,.98)';
+          header.style.borderBottomColor = 'rgba(0,0,0,.12)';
+          header.style.boxShadow = '0 2px 25px rgba(0,0,0,.08)';
+        } else {
+          header.style.background = 'rgba(255,255,255,.95)';
+          header.style.borderBottomColor = 'rgba(0,0,0,.08)';
+          header.style.boxShadow = '0 2px 20px rgba(0,0,0,.05)';
+        }
+      });
+
+      // Reveal on scroll
+      if(!reduce){
+        const els = document.querySelectorAll(".reveal");
+        const obs = new IntersectionObserver((entries)=>{
+          entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("is-visible"); });
+        }, {threshold:.15});
+        els.forEach(el=>obs.observe(el));
+      }
+
+      // Carousel
+      const slides = document.getElementById("slides");
+      const dotsWrap = document.getElementById("dots");
+      const count = slides.children.length;
+      let index = 0, timer;
+
+      function buildDots(){
+        for(let i=0;i<count;i++){
+          const b = document.createElement("button");
+          b.className = "dot" + (i===0 ? " active" : "");
+          b.setAttribute("aria-label","Aller au témoignage "+(i+1));
+          b.addEventListener("click",()=>go(i,true));
+          dotsWrap.appendChild(b);
+        }
+      }
+      function go(i,manual){
+        index = i % count;
+        slides.style.transform = "translateX(" + (-100*index) + "%)";
+        dotsWrap.querySelectorAll(".dot").forEach((d,k)=>d.classList.toggle("active",k===index));
+        if(manual) restart();
+      }
+      function next(){ go((index+1)%count); }
+      function start(){ timer = setInterval(next, 4000); }
+      function stop(){ clearInterval(timer); }
+      function restart(){ stop(); start(); }
+
+      // Swipe
+      let startX=0, dx=0;
+      slides.addEventListener("touchstart",(e)=>{ startX = e.touches[0].clientX; stop(); },{passive:true});
+      slides.addEventListener("touchmove",(e)=>{ dx = e.touches[0].clientX - startX; },{passive:true});
+      slides.addEventListener("touchend",()=>{ if(Math.abs(dx)>50){ if(dx<0) next(); else go((index-1+count)%count); } start(); });
+
+      // Accessibility: pause on focus/hover
+      slides.addEventListener("mouseenter",stop);
+      slides.addEventListener("mouseleave",start);
+      slides.addEventListener("focusin",stop);
+      slides.addEventListener("focusout",start);
+
+      buildDots(); start();
+    })();
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">© 2025 — Agence WeDevelop‑Style • Tous droits réservés</div>
+  </footer>
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WeDevelop-Style",
+    "url": "https://exemple.com/",
+    "logo": "https://exemple.com/logo.png",
+    "sameAs": ["https://instagram.com/exemple","https://facebook.com/exemple"]
+  }
+  </script>
+</body>
+</html>
